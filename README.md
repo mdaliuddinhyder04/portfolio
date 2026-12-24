@@ -2,7 +2,7 @@
 
 Personal portfolio website for **Mohammed Aliuddin Hyder**, Data Engineer. It showcases data engineering projects, professional experience, certifications, and contact details.
 
-🔗 **Live site:** https://mdaliuddinhyder04.github.io
+🔗 **Live site:** https://mdaliuddinhyder04.github.io/portfolio
 
 ## Preview
 
@@ -39,7 +39,7 @@ No frameworks or build tools are required.
 ```
 .
 ├── index.html       # Entire site (HTML, CSS, and JS in one file)
-├── resume.pdf       # Downloadable resume (add this yourself)
+├── resume.pdf       # Downloadable resume
 └── README.md
 ```
 
