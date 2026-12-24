@@ -3,203 +3,470 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Mohammed Aliuddin Hyder — Data Engineer & Data Analyst portfolio. Python, SQL, PySpark, Databricks, Delta Lake, Apache Airflow, AWS S3, Pandas, Power BI and Tableau.">
-<title>Hyder — Data Engineer & Analyst</title>
+<meta name="description" content="Mohammed Aliuddin Hyder — Data Engineer. Building reliable batch and streaming pipelines with Python, SQL, PySpark, Databricks, Delta Lake, Kafka and Apache Airflow.">
+<title>Mohammed Aliuddin Hyder — Data Engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#f5f0e8;--ink:#0e0c09;--rust:#c84b2f;--gold:#b8862e;--mid:#746e65;--light:#e8e1d3;--rule:#d4cbbf;--green:#3e7652}
+:root{
+  --bg:#0b0d10; --bg2:#11141a; --card:#151922; --line:#232a36;
+  --text:#e6e9ef; --muted:#8b94a5; --accent:#2dd4bf; --accent2:#f59e0b; --danger:#f472b6;
+  --radius:14px;
+}
+:root.light{
+  --bg:#f7f8fa; --bg2:#eef1f5; --card:#ffffff; --line:#dde2ea;
+  --text:#0f172a; --muted:#5b6578; --accent:#0d9488; --accent2:#b45309;
+}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
-a{color:inherit}.cursor{width:10px;height:10px;border-radius:50%;background:var(--rust);position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:.2s ease;mix-blend-mode:multiply}
-body:has(a:hover) .cursor,body:has(button:hover) .cursor{width:38px;height:38px;opacity:.3}
-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:18px 5%;background:rgba(245,240,232,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
-.nav-logo{font:700 22px 'Playfair Display',serif;text-decoration:none}.nav-logo span{color:var(--rust)}
-nav ul{display:flex;gap:30px;list-style:none}nav ul a{font:11px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:2px;color:var(--mid);text-decoration:none}
-nav ul a:hover{color:var(--rust)}
-.hero{min-height:100vh;display:grid;grid-template-columns:1.02fr .98fr;padding-top:70px}
-.hero-left{padding:80px 5%;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--rule)}
-.eyebrow,.divider-label,.section-num,.skill-sub,.project-tag,.contact-link,.btn,.stat-label,.edu-tag,.metric-label{font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:2px}
-.eyebrow{font-size:11px;color:var(--rust);margin-bottom:28px;display:flex;gap:12px;align-items:center}.eyebrow:before{content:'';width:30px;height:1px;background:var(--rust)}
-.hero h1{font:900 clamp(48px,6vw,86px)/.92 'Playfair Display',serif;letter-spacing:-2px;margin-bottom:34px}.hero h1 em{color:var(--rust)}
-.hero-desc{font-size:17px;line-height:1.75;color:var(--mid);max-width:520px;margin-bottom:42px;border-left:2px solid var(--rust);padding-left:20px}
-.hero-btns{display:flex;gap:14px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 24px;font-size:10px;text-decoration:none;border:1px solid var(--ink);transition:.25s}.btn.primary{background:var(--ink);color:var(--cream)}.btn.primary:hover{background:var(--rust);border-color:var(--rust)}.btn:hover{background:var(--ink);color:var(--cream)}
-.hero-right{position:relative;display:flex;flex-direction:column;justify-content:flex-end;background:var(--ink);overflow:hidden;padding:60px 5%}
-.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:40px 40px}
-.big-letter{position:absolute;top:-50px;left:-20px;font:900 390px/1 'Playfair Display',serif;color:rgba(255,255,255,.035)}
-.pipeline-art{position:absolute;top:15%;left:10%;right:10%;height:45%;z-index:1;display:flex;flex-direction:column;gap:13px;justify-content:center}
-.pipe-row{display:flex;align-items:center;gap:10px}.node{padding:10px 13px;border:1px solid rgba(255,255,255,.18);color:#f5f0e8;font:10px 'DM Mono',monospace;letter-spacing:1px;background:rgba(255,255,255,.035)}.arrow{color:var(--rust)}
-.hero-stats{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.1)}
-.stat{background:var(--ink);padding:28px}.stat-num{font:900 42px 'Playfair Display',serif;color:var(--cream)}.stat-num span{color:var(--rust)}.stat-label{font-size:9px;color:var(--mid);margin-top:7px}
-section{padding:82px 0}.divider{display:flex;align-items:center;gap:22px;padding:0 5%;margin:0 0 42px}.divider-line{height:1px;background:var(--rule);flex:1}.divider-label{font-size:9px;color:var(--mid);white-space:nowrap}
-.section-head{padding:0 5%;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:44px}.section-head h2{font:900 clamp(34px,4vw,54px)/1 'Playfair Display',serif;letter-spacing:-1.5px}.section-head h2 em{color:var(--rust)}.section-num{font-size:10px;color:var(--mid)}
-.about-grid,.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;padding:0 5%}.about-body{font-size:18px;line-height:1.85}.about-body p+p{margin-top:22px}
-.sidebar-block{border-top:1px solid var(--rule);padding:20px 0}.sidebar-block:last-child{border-bottom:1px solid var(--rule)}.sidebar-key{font:10px 'DM Mono',monospace;letter-spacing:2px;color:var(--rust);text-transform:uppercase;margin-bottom:7px}.sidebar-val{font-size:15px;font-weight:500}
-#education{background:var(--ink);color:var(--cream)}#education .divider-line{background:rgba(255,255,255,.12)}#education .divider-label,#education .section-num{color:#80796f}
-.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.1);margin:0 5%}.edu-card{background:var(--ink);padding:42px 36px;position:relative;overflow:hidden}.edu-card:hover{background:#191612}.edu-degree{font:700 28px 'Playfair Display',serif;margin-bottom:10px}.edu-institute{color:var(--mid);font-size:14px}.edu-meta{margin-top:22px}.edu-tag{font-size:9px;padding:6px 10px;border:1px solid rgba(255,255,255,.14)}.edu-cgpa{font:italic 14px 'Playfair Display',serif;color:var(--rust);margin-top:17px}
-.projects{padding:0 5%}.project{display:grid;grid-template-columns:70px 1fr auto;gap:30px;padding:34px 0;border-top:1px solid var(--rule);text-decoration:none}.project:last-child{border-bottom:1px solid var(--rule)}.project:hover{padding-left:10px}.project-num{font:italic 38px 'Playfair Display',serif;color:var(--rule)}.project-name{font:700 25px 'Playfair Display',serif;margin-bottom:8px}.project:hover .project-name{color:var(--rust)}.project-desc{font-size:14px;line-height:1.65;color:var(--mid);max-width:760px}.project-tag{display:block;font-size:9px;color:var(--rust);margin-top:10px}.project-arrow{font-size:23px;color:var(--rule);align-self:center}
-#skills{background:var(--light)}.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);margin:0 5%}.skill{background:var(--light);padding:30px 20px;min-height:135px}.skill:hover{background:var(--cream)}.skill-icon{font-size:26px}.skill-name{font:700 18px 'Playfair Display',serif;margin-top:10px}.skill-sub{font-size:9px;color:var(--mid);margin-top:5px}
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:0 5%;gap:1px;background:var(--rule)}.metric{background:var(--cream);padding:25px}.metric-value{font:900 30px 'Playfair Display',serif}.metric-label{font-size:8px;color:var(--mid);margin-top:5px}
-.contact-headline{font:900 clamp(30px,3.5vw,48px)/1.05 'Playfair Display',serif;letter-spacing:-1.5px;margin-bottom:22px}.contact-headline em{color:var(--rust)}.contact-sub{font-size:15px;color:var(--mid);line-height:1.7;margin-bottom:32px}.contact-link{display:flex;align-items:center;gap:10px;padding:15px 0;border-bottom:1px solid var(--rule);font-size:10px;text-decoration:none}.contact-link:first-of-type{border-top:1px solid var(--rule)}.contact-link:hover{color:var(--rust)}
-.form-field{margin-bottom:23px}.form-field label{display:block;font:9px 'DM Mono',monospace;letter-spacing:2px;text-transform:uppercase;color:var(--mid);margin-bottom:7px}.form-field input,.form-field textarea{width:100%;padding:12px 0;background:transparent;border:0;border-bottom:1px solid var(--rule);font:16px 'DM Sans',sans-serif;outline:none}.form-field textarea{height:105px;resize:vertical}.form-field input:focus,.form-field textarea:focus{border-bottom-color:var(--rust)}.send{padding:15px 28px;background:var(--ink);color:var(--cream);border:0;font:10px 'DM Mono',monospace;letter-spacing:2px;text-transform:uppercase;cursor:pointer}.send:hover{background:var(--rust)}#form-status{margin-top:12px;font-size:13px}
-footer{background:var(--ink);color:var(--cream);padding:34px 5%;display:flex;justify-content:space-between;align-items:center}.footer-logo{font:700 20px 'Playfair Display',serif}.footer-logo span{color:var(--rust)}.footer-copy{font:9px 'DM Mono',monospace;letter-spacing:2px;color:var(--mid)}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}.reveal.show{opacity:1;transform:none}
-@media(max-width:900px){nav ul{display:none}.hero{grid-template-columns:1fr}.hero-right{min-height:470px}.about-grid,.contact-wrap,.edu-grid{grid-template-columns:1fr;gap:45px}.skills-grid{grid-template-columns:repeat(2,1fr)}.metrics{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.hero-left{padding-top:65px}.hero h1{font-size:49px}.pipeline-art{top:9%;left:5%;right:5%}.node{font-size:8px;padding:8px 9px}.hero-right{min-height:410px}.stat{padding:21px}.stat-num{font-size:34px}.project{grid-template-columns:42px 1fr auto;gap:15px}.project-num{font-size:29px}.project-name{font-size:21px}.skills-grid{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:1fr 1fr}.contact-wrap{gap:35px}footer{flex-direction:column;gap:12px;text-align:center}}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.mono{font-family:'JetBrains Mono',monospace}
+.grad{background:linear-gradient(120deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* progress bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:200}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
+.logo{font:700 20px 'Space Grotesk',sans-serif}
+.logo span{color:var(--accent)}
+.links{display:flex;gap:28px;list-style:none}
+.links a{font-size:14px;color:var(--muted);transition:color .2s}
+.links a:hover{color:var(--accent)}
+.nav-right{display:flex;gap:12px;align-items:center}
+.icon-btn{background:none;border:1px solid var(--line);color:var(--text);width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:16px}
+.icon-btn:hover{border-color:var(--accent)}
+.burger{display:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid var(--line);color:var(--text);background:var(--card);transition:transform .2s,border-color .2s,background .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#04201c}
+.btn.primary:hover{filter:brightness(1.08)}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:26px 26px;opacity:.55;mask-image:radial-gradient(ellipse at 30% 40%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 30% 40%,#000 30%,transparent 75%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--muted);background:var(--card)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent)}70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+h1{font:700 clamp(42px,5.6vw,72px)/1.04 'Space Grotesk',sans-serif;letter-spacing:-1.5px;margin:24px 0 18px}
+.typed{font-family:'JetBrains Mono',monospace;font-size:clamp(16px,2vw,20px);color:var(--accent);min-height:30px;margin-bottom:18px}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--accent);margin-left:3px;vertical-align:middle;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{color:var(--muted);font-size:17px;max-width:540px;margin-bottom:32px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.socials{display:flex;gap:18px;margin-top:28px;font-size:14px;color:var(--muted)}
+.socials a:hover{color:var(--accent)}
+
+/* pipeline visual */
+.pipe{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 30px 80px -30px rgba(0,0,0,.5)}
+.pipe-head{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:22px}
+.pipe-stage{display:grid;grid-template-columns:1fr;gap:10px}
+.layer{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);font-size:14px;opacity:0;transform:translateX(-12px);animation:slide .6s forwards}
+.layer b{font-weight:600}
+.layer small{font-family:'JetBrains Mono',monospace;color:var(--muted);font-size:11px}
+.layer.bronze{border-left:3px solid #b45309}
+.layer.silver{border-left:3px solid #94a3b8}
+.layer.gold{border-left:3px solid var(--accent2)}
+.layer.bi{border-left:3px solid var(--accent)}
+.layer:nth-child(2){animation-delay:.25s}.layer:nth-child(3){animation-delay:.5s}.layer:nth-child(4){animation-delay:.75s}
+.flow{text-align:center;color:var(--accent);font-size:14px;margin:-2px 0}
+@keyframes slide{to{opacity:1;transform:none}}
+
+/* sections */
+section{padding:100px 0}
+.alt{background:var(--bg2)}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:2px;margin-bottom:12px}
+h2{font:700 clamp(30px,3.6vw,44px)/1.1 'Space Grotesk',sans-serif;letter-spacing:-1px;margin-bottom:14px}
+.sub{color:var(--muted);max-width:620px;margin-bottom:48px}
+
+/* about */
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:start}
+.about p{color:var(--muted);font-size:17px;margin-bottom:18px}
+.about strong{color:var(--text)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.kpi .n{font:700 34px 'Space Grotesk',sans-serif}
+.kpi .n span{color:var(--accent)}
+.kpi .l{font-size:13px;color:var(--muted);margin-top:4px}
+
+/* experience timeline */
+.timeline{position:relative;padding-left:28px;border-left:1px solid var(--line)}
+.tl-item{position:relative;margin-bottom:38px}
+.tl-item::before{content:"";position:absolute;left:-34px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.tl-item.past::before{background:var(--muted)}
+.tl-date{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent2)}
+.tl-role{font:700 20px 'Space Grotesk',sans-serif;margin:4px 0}
+.tl-org{color:var(--muted);font-size:14px;margin-bottom:10px}
+.tl-item ul{list-style:none;color:var(--muted);font-size:15px}
+.tl-item li{position:relative;padding-left:18px;margin-bottom:6px}
+.tl-item li::before{content:"▸";position:absolute;left:0;color:var(--accent)}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .25s,border-color .25s,box-shadow .25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 20px 50px -25px color-mix(in srgb,var(--accent) 45%,transparent)}
+.card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.card .idx{font-family:'JetBrains Mono',monospace;color:var(--accent2);font-size:13px}
+.card .ext{color:var(--muted);font-size:18px}
+.card h3{font:700 21px 'Space Grotesk',sans-serif;margin-bottom:10px}
+.card p{color:var(--muted);font-size:15px;margin-bottom:18px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-family:'JetBrains Mono',monospace;font-size:11px;padding:5px 9px;border-radius:6px;background:var(--bg2);border:1px solid var(--line);color:var(--muted)}
+.card.featured{grid-column:span 2;background:linear-gradient(135deg,var(--card),var(--bg2))}
+.card.featured h3{font-size:26px}
+
+/* skills */
+.skill-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.group{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.group h4{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.group .tags{gap:8px}
+
+/* education & certs */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.edu{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.edu h3{font:700 20px 'Space Grotesk',sans-serif}
+.edu .org{color:var(--muted);font-size:14px;margin:4px 0 14px}
+.edu .cgpa{font-family:'JetBrains Mono',monospace;color:var(--accent2);font-size:14px}
+.list{list-style:none}
+.list li{padding:14px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:15px}
+.list li:last-child{border-bottom:0}
+.list li b{color:var(--text);font-weight:600;display:block}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.contact .big{font:700 clamp(28px,3.2vw,40px)/1.15 'Space Grotesk',sans-serif;margin-bottom:16px}
+.contact .big em{font-style:normal;color:var(--accent)}
+.clink{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:var(--card);transition:border-color .2s,transform .2s}
+.clink:hover{border-color:var(--accent);transform:translateX(4px)}
+.clink span:first-child{font-weight:600}
+.clink span:last-child{color:var(--muted);font-size:13px}
+form{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:grid;gap:16px}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.field input,.field textarea{width:100%;padding:12px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--text);font:15px 'Inter',sans-serif;outline:none;transition:border-color .2s}
+.field input:focus,.field textarea:focus{border-color:var(--accent)}
+.field textarea{min-height:120px;resize:vertical}
+.send{padding:14px;border:0;border-radius:10px;background:var(--accent);color:#04201c;font-weight:700;font-size:15px;cursor:pointer;transition:filter .2s}
+.send:hover{filter:brightness(1.08)}
+#form-status{font-size:14px;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.show{opacity:1;transform:none}
+
+/* responsive */
+@media(max-width:960px){
+  .hero-grid,.about,.contact,.two{grid-template-columns:1fr}
+  .skill-groups{grid-template-columns:1fr 1fr}
+  .projects{grid-template-columns:1fr}
+  .card.featured{grid-column:auto}
+}
+@media(max-width:760px){
+  .links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line)}
+  .links.open{display:flex}
+  .links li a{display:block;padding:16px 24px;font-size:16px}
+  .burger{display:inline-flex}
+  .skill-groups{grid-template-columns:1fr}
+  section{padding:72px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="cursor" id="cursor"></div>
+<div id="progress"></div>
 
 <nav>
-<a class="nav-logo" href="#top">Hyder<span>.</span></a>
-<ul>
-<li><a href="#about">About</a></li><li><a href="#education">Education</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li>
-</ul>
+  <div class="wrap">
+    <a class="logo" href="#top">Hyder<span>.</span></a>
+    <ul class="links" id="links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="icon-btn" id="theme" aria-label="Toggle theme">☀</button>
+      <button class="icon-btn burger" id="burger" aria-label="Menu">☰</button>
+    </div>
+  </div>
 </nav>
 
 <main id="top">
-<section class="hero">
-<div class="hero-left">
-<div class="eyebrow reveal">Data Engineering · Analytics · 2026</div>
-<h1 class="reveal">Data<br><em>Engineer</em><br>& Analyst</h1>
-<p class="hero-desc reveal">I build reliable data pipelines and analytics-ready systems using Python, SQL, PySpark, Databricks, Delta Lake and Apache Airflow — turning raw data into trusted, usable insights.</p>
-<div class="hero-btns reveal">
-<a class="btn primary" href="resume.pdf" target="_blank" rel="noopener">↓ Resume</a>
-<a class="btn" href="https://github.com/mdaliuddinhyder04" target="_blank" rel="noopener">GitHub →</a>
-<a class="btn" href="https://www.linkedin.com/in/mdaliuddinhyder04/" target="_blank" rel="noopener">LinkedIn ↗</a>
-</div>
-</div>
-<div class="hero-right">
-<div class="grid"></div><div class="big-letter">D</div>
-<div class="pipeline-art" aria-hidden="true">
-<div class="pipe-row"><div class="node">RAW CSV</div><div class="arrow">→</div><div class="node">AUTO LOADER</div><div class="arrow">→</div><div class="node">BRONZE</div></div>
-<div class="pipe-row"><div class="node">SILVER</div><div class="arrow">→</div><div class="node">DATA QUALITY</div><div class="arrow">→</div><div class="node">GOLD</div></div>
-<div class="pipe-row"><div class="node">AIRFLOW</div><div class="arrow">↗</div><div class="node">DATABRICKS</div><div class="arrow">→</div><div class="node">BI / SQL</div></div>
-</div>
-<div class="hero-stats reveal">
-<div class="stat"><div class="stat-num">9<span>.15</span></div><div class="stat-label">M.Tech CGPA</div></div>
-<div class="stat"><div class="stat-num">ETL<span>+</span></div><div class="stat-label">Pipeline Focus</div></div>
-<div class="stat"><div class="stat-num">3<span>+</span></div><div class="stat-label">Featured Projects</div></div>
-<div class="stat"><div class="stat-num">26<span>'</span></div><div class="stat-label">Graduating Year</div></div>
-</div>
-</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge reveal"><span class="dot"></span> Open to entry-level Data Engineering roles</span>
+      <h1 class="reveal">Mohammed Aliuddin <span class="grad">Hyder</span></h1>
+      <div class="typed"><span id="typed"></span><span class="caret"></span></div>
+      <p class="lead reveal">M.Tech CSE graduate building reliable batch and streaming pipelines — incremental loads, data-quality gates, CDC and orchestration with Databricks, Delta Lake, Kafka and Airflow.</p>
+      <div class="cta reveal">
+        <a class="btn primary" href="resume.pdf" target="_blank" rel="noopener">↓ Download Resume</a>
+        <a class="btn" href="#contact">Get in touch →</a>
+      </div>
+      <div class="socials reveal">
+        <a href="https://github.com/mdaliuddinhyder04" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/mdaliuddinhyder04/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:mohammedaliuddinhyder04@gmail.com">Email</a>
+      </div>
+    </div>
+
+    <div class="pipe reveal">
+      <div class="pipe-head"><span class="mono">pipeline.status</span><span class="mono" style="color:var(--accent)">● running</span></div>
+      <div class="pipe-stage">
+        <div class="layer bronze"><b>Bronze · Auto Loader</b><small>incremental ingest</small></div>
+        <div class="flow">↓</div>
+        <div class="layer silver"><b>Silver · Quality gate</b><small>dedupe · quarantine</small></div>
+        <div class="flow">↓</div>
+        <div class="layer gold"><b>Gold · Delta MERGE</b><small>analytics-ready</small></div>
+        <div class="flow">↓</div>
+        <div class="layer bi"><b>BI / SQL</b><small>Power BI · Tableau</small></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about" class="alt">
+  <div class="wrap about">
+    <div class="reveal">
+      <div class="eyebrow">01 — About</div>
+      <h2>Engineering data that people can <span class="grad">trust</span></h2>
+      <p>I focus on <strong>Data Engineering</strong>: ingesting, validating, transforming and modelling data so analysts and business teams can rely on it. I care about idempotent loads, clean schemas and pipelines that fail loudly and recover cleanly.</p>
+      <p>My recent work spans Databricks and Delta Lake medallion architectures, Kafka streaming with failure testing, and Airflow-driven validation and reconciliation — plus a bootcamp in progress focused on change data capture and warehouse engineering.</p>
+    </div>
+    <div class="kpis reveal">
+      <div class="kpi"><div class="n">9.15<span>/10</span></div><div class="l">M.Tech CGPA</div></div>
+      <div class="kpi"><div class="n">4<span>+</span></div><div class="l">Data projects &amp; pipelines</div></div>
+      <div class="kpi"><div class="n">Kafka</div><div class="l">Streaming &amp; failure testing</div></div>
+      <div class="kpi"><div class="n">CDC</div><div class="l">Insert / update / delete capture</div></div>
+    </div>
+  </div>
 </section>
 
-<section id="about">
-<div class="divider"><div class="divider-line"></div><div class="divider-label">§ About Me</div><div class="divider-line"></div></div>
-<div class="section-head"><h2>Who I <em>Am</em></h2><span class="section-num">01 / 05</span></div>
-<div class="about-grid">
-<div class="about-body reveal">
-<p>I'm an M.Tech Computer Science graduate focused on <strong>Data Engineering and Data Analytics</strong>. I enjoy building systems that make data easier to ingest, validate, transform, model and analyze.</p>
-<p>My strongest portfolio work is an incremental e-commerce ETL pipeline built with PySpark, Databricks, Delta Lake and Apache Airflow, using Bronze/Silver/Gold layers, data-quality gates and incremental processing.</p>
-</div>
-<div class="about-sidebar reveal">
-<div class="sidebar-block"><div class="sidebar-key">Focus</div><div class="sidebar-val">Data Engineering · Data Analytics</div></div>
-<div class="sidebar-block"><div class="sidebar-key">Core Stack</div><div class="sidebar-val">Python · SQL · PySpark · Databricks · Airflow</div></div>
-<div class="sidebar-block"><div class="sidebar-key">Analytics</div><div class="sidebar-val">Pandas · NumPy · Power BI · Tableau · EDA</div></div>
-<div class="sidebar-block"><div class="sidebar-key">Based In</div><div class="sidebar-val">Warangal, Telangana, India</div></div>
-</div>
-</div>
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow reveal">02 — Experience</div>
+    <h2 class="reveal">Where I've <span class="grad">built</span></h2>
+    <p class="sub reveal">Hands-on roles across data engineering training, Salesforce automation and applied ML.</p>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-date">SEP 2026 — PRESENT</div>
+        <div class="tl-role">Data Engineering Bootcamp</div>
+        <div class="tl-org">Everlytics</div>
+        <ul>
+          <li>Built Airflow workflows that validate files in MinIO, route rejected records by failure reason and reconcile source vs. warehouse row counts with SQL.</li>
+          <li>Implemented change data capture for customer inserts, updates and deletes, with an audit event log.</li>
+          <li>Wrote a reusable Python utility that retrieves Airflow connections by ID, tested against SQL Server, PostgreSQL, Apache Doris and StarRocks — no hardcoded credentials.</li>
+        </ul>
+      </div>
+      <div class="tl-item past">
+        <div class="tl-date">AUG — OCT 2023</div>
+        <div class="tl-role">Salesforce Developer Intern</div>
+        <div class="tl-org">SmartInternz</div>
+        <ul><li>Configured Salesforce CRM workflows and tested business process automation.</li></ul>
+      </div>
+      <div class="tl-item past">
+        <div class="tl-date">MAY — JUL 2023</div>
+        <div class="tl-role">AI &amp; Machine Learning Intern</div>
+        <div class="tl-org">AWS Academy</div>
+        <ul><li>Cleaned and validated datasets in Pandas for model training and performance evaluation.</li></ul>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="education">
-<div class="divider"><div class="divider-line"></div><div class="divider-label">§ Education</div><div class="divider-line"></div></div>
-<div class="section-head"><h2>Academic <em>Record</em></h2><span class="section-num">02 / 05</span></div>
-<div class="edu-grid">
-<div class="edu-card reveal"><div class="edu-degree">M.Tech — CSE</div><div class="edu-institute">Vaagdevi Engineering College · Affiliated to JNTUH</div><div class="edu-meta"><span class="edu-tag">2024 – 2026</span></div><div class="edu-cgpa">CGPA 9.15 / 10</div></div>
-<div class="edu-card reveal"><div class="edu-degree">B.Tech — CSE</div><div class="edu-institute">Vaagdevi Engineering College · Affiliated to JNTUH</div><div class="edu-meta"><span class="edu-tag">2019 – 2023</span></div><div class="edu-cgpa">CGPA 7.7 / 10</div></div>
-</div>
+<!-- PROJECTS -->
+<section id="projects" class="alt">
+  <div class="wrap">
+    <div class="eyebrow reveal">03 — Projects</div>
+    <h2 class="reveal">Selected <span class="grad">work</span></h2>
+    <p class="sub reveal">Pipelines, streaming and analytics — each built to handle the messy parts of real data.</p>
+    <div class="projects">
+      <a class="card featured reveal" href="https://github.com/mdaliuddinhyder04/Ecommerce-Data-Engineering-Pipeline" target="_blank" rel="noopener">
+        <div class="top"><span class="idx">01 · FEATURED</span><span class="ext">↗</span></div>
+        <h3>E-Commerce Incremental ETL Pipeline</h3>
+        <p>End-to-end incremental pipeline with Databricks Auto Loader, PySpark and Delta Lake. Bronze/Silver/Gold medallion architecture, date and status standardization, deduplication, left-anti-join reconciliation, quarantine of invalid rows, Delta MERGE upserts and Airflow orchestration producing order, customer, product and daily-sales Gold tables.</p>
+        <div class="tags"><span class="tag">PySpark</span><span class="tag">Databricks</span><span class="tag">Delta Lake</span><span class="tag">Airflow</span><span class="tag">Data Quality</span><span class="tag">Incremental ETL</span></div>
+      </a>
+      <a class="card reveal" href="https://github.com/mdaliuddinhyder04" target="_blank" rel="noopener">
+        <div class="top"><span class="idx">02</span><span class="ext">↗</span></div>
+        <h3>CommerceStream — Order Event Pipeline</h3>
+        <p>Streamed orders through Kafka into PostgreSQL, tracking confirmed orders and revenue with SQL. Simulated an outage by stopping the sink and publishing a backlog to validate recovery.</p>
+        <div class="tags"><span class="tag">Kafka</span><span class="tag">PostgreSQL</span><span class="tag">Docker Compose</span><span class="tag">Streaming</span></div>
+      </a>
+      <a class="card reveal" href="https://github.com/mdaliuddinhyder04/Hierarchical-Resource-Intelligence-Iot" target="_blank" rel="noopener">
+        <div class="top"><span class="idx">03</span><span class="ext">↗</span></div>
+        <h3>IoT Resource Intelligence</h3>
+        <p>Integrated multi-tier Cloud, Edge and IoT telemetry into a unified dataset for allocation classification and prediction. Compared five models and shipped a Flask app for single and batch-CSV predictions. Published in IJIEE (2026).</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Scikit-Learn</span><span class="tag">TensorFlow</span><span class="tag">Flask</span></div>
+      </a>
+      <a class="card reveal" href="https://github.com/mdaliuddinhyder04/Customer-Segmentation" target="_blank" rel="noopener">
+        <div class="top"><span class="idx">04</span><span class="ext">↗</span></div>
+        <h3>Customer Segmentation &amp; Analytics</h3>
+        <p>Preprocessing, visualization, clustering and classification to identify customer groups for data-driven decisions. Includes Flask integration and IBM Watson Machine Learning deployment.</p>
+        <div class="tags"><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Clustering</span><span class="tag">EDA</span></div>
+      </a>
+    </div>
+  </div>
 </section>
 
-<section id="projects">
-<div class="divider"><div class="divider-line"></div><div class="divider-label">§ Selected Work</div><div class="divider-line"></div></div>
-<div class="section-head"><h2>Data <em>Projects</em></h2><span class="section-num">03 / 05</span></div>
-<div class="projects">
-<a class="project reveal" href="https://github.com/mdaliuddinhyder04/Ecommerce-Data-Engineering-Pipeline" target="_blank" rel="noopener">
-<div class="project-num">01</div><div><div class="project-name">E-Commerce Incremental ETL Pipeline</div><div class="project-desc">End-to-end incremental pipeline using PySpark, Databricks Auto Loader and Delta Lake. Implements Bronze/Silver/Gold Medallion Architecture, cleansing, deduplication, Delta MERGE/upserts, data-quality validation, quarantine/quality gates and Airflow orchestration.</div><span class="project-tag">PySpark · Databricks · Delta Lake · Airflow · ETL · Data Quality</span></div><div class="project-arrow">↗</div>
-</a>
-<a class="project reveal" href="https://github.com/mdaliuddinhyder04/Hierarchical-Resource-Intelligence-Iot" target="_blank" rel="noopener">
-<div class="project-num">02</div><div><div class="project-name">Hierarchical Resource Intelligence — IoT</div><div class="project-desc">Integrated multi-tier Cloud, Edge and IoT telemetry into a unified dataset for resource-allocation classification and prediction, with EDA, comparative model evaluation and a Flask workflow for single-record and batch-CSV predictions.</div><span class="project-tag">Python · Pandas · NumPy · Scikit-Learn · TensorFlow · Flask</span></div><div class="project-arrow">↗</div>
-</a>
-<a class="project reveal" href="https://github.com/mdaliuddinhyder04/Customer-Segmentation" target="_blank" rel="noopener">
-<div class="project-num">03</div><div><div class="project-name">Customer Segmentation & Analytics</div><div class="project-desc">Customer analytics project covering preprocessing, visualization, clustering and classification to identify customer groups and support data-driven business decisions. Includes Flask integration and IBM Watson Machine Learning deployment work.</div><span class="project-tag">Python · Pandas · NumPy · Scikit-Learn · EDA · ML</span></div><div class="project-arrow">↗</div>
-</a>
-<a class="project reveal" href="https://www.ijiee.org/index.php/ijiee/article/view/1185" target="_blank" rel="noopener">
-<div class="project-num">04</div><div><div class="project-name">Published Research — IoT Resource Intelligence</div><div class="project-desc">Published research on multi-tier IoT allocation classification and resource-ratio prediction in the International Journal of Information and Electronics Engineering (IJIEE), Volume 16, Issue 2, 2026.</div><span class="project-tag">Research · IoT · Classification · Regression · Deep Learning</span></div><div class="project-arrow">↗</div>
-</a>
-</div>
-</section>
-
+<!-- SKILLS -->
 <section id="skills">
-<div class="divider"><div class="divider-line"></div><div class="divider-label">§ Technical Stack</div><div class="divider-line"></div></div>
-<div class="section-head"><h2>Tools I <em>Use</em></h2><span class="section-num">04 / 05</span></div>
-<div class="skills-grid">
-<div class="skill reveal"><div class="skill-icon">🐍</div><div class="skill-name">Python</div><div class="skill-sub">Programming</div></div>
-<div class="skill reveal"><div class="skill-icon">SQL</div><div class="skill-name">SQL</div><div class="skill-sub">Analytics & DBMS</div></div>
-<div class="skill reveal"><div class="skill-icon">⚡</div><div class="skill-name">PySpark</div><div class="skill-sub">Distributed Data</div></div>
-<div class="skill reveal"><div class="skill-icon">◆</div><div class="skill-name">Databricks</div><div class="skill-sub">Data Platform</div></div>
-<div class="skill reveal"><div class="skill-icon">Δ</div><div class="skill-name">Delta Lake</div><div class="skill-sub">Lakehouse</div></div>
-<div class="skill reveal"><div class="skill-icon">◫</div><div class="skill-name">Apache Airflow</div><div class="skill-sub">Orchestration</div></div>
-<div class="skill reveal"><div class="skill-icon">☁</div><div class="skill-name">AWS S3</div><div class="skill-sub">Cloud Storage</div></div>
-<div class="skill reveal"><div class="skill-icon">📊</div><div class="skill-name">Pandas / NumPy</div><div class="skill-sub">Data Analysis</div></div>
-<div class="skill reveal"><div class="skill-icon">▦</div><div class="skill-name">Power BI</div><div class="skill-sub">Business Intelligence</div></div>
-<div class="skill reveal"><div class="skill-icon">◈</div><div class="skill-name">Tableau</div><div class="skill-sub">Visualization</div></div>
-<div class="skill reveal"><div class="skill-icon">✓</div><div class="skill-name">Data Quality</div><div class="skill-sub">Validation</div></div>
-<div class="skill reveal"><div class="skill-icon">↻</div><div class="skill-name">ETL / ELT</div><div class="skill-sub">Pipelines</div></div>
-</div>
-<div class="metrics" style="margin-top:38px">
-<div class="metric"><div class="metric-value">Bronze</div><div class="metric-label">Raw / Incremental</div></div>
-<div class="metric"><div class="metric-value">Silver</div><div class="metric-label">Clean / Transform</div></div>
-<div class="metric"><div class="metric-value">Gold</div><div class="metric-label">Analytics Ready</div></div>
-<div class="metric"><div class="metric-value">BI</div><div class="metric-label">Insights / Reporting</div></div>
-</div>
+  <div class="wrap">
+    <div class="eyebrow reveal">04 — Skills</div>
+    <h2 class="reveal">Tools I <span class="grad">use</span></h2>
+    <p class="sub reveal">Grouped by how I use them day to day.</p>
+    <div class="skill-groups">
+      <div class="group reveal"><h4>Languages</h4><div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">PySpark</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Java</span></div></div>
+      <div class="group reveal"><h4>Data platforms</h4><div class="tags"><span class="tag">Databricks</span><span class="tag">Delta Lake</span><span class="tag">Apache Kafka</span><span class="tag">Apache Airflow</span><span class="tag">AWS S3</span><span class="tag">MinIO</span></div></div>
+      <div class="group reveal"><h4>Databases</h4><div class="tags"><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">StarRocks</span><span class="tag">Apache Doris</span><span class="tag">SQL Server</span></div></div>
+      <div class="group reveal"><h4>Engineering practices</h4><div class="tags"><span class="tag">ETL / ELT</span><span class="tag">Data Modeling</span><span class="tag">CDC</span><span class="tag">Data Validation</span><span class="tag">Unit Testing</span><span class="tag">pytest</span></div></div>
+      <div class="group reveal"><h4>Tools</h4><div class="tags"><span class="tag">Docker</span><span class="tag">Git / GitHub</span><span class="tag">Linux</span><span class="tag">DBeaver</span><span class="tag">Jira</span></div></div>
+      <div class="group reveal"><h4>Analytics &amp; BI</h4><div class="tags"><span class="tag">Power BI</span><span class="tag">Tableau</span><span class="tag">EDA</span><span class="tag">Scikit-Learn</span><span class="tag">TensorFlow</span></div></div>
+    </div>
+  </div>
 </section>
 
-<section id="contact">
-<div class="divider"><div class="divider-line"></div><div class="divider-label">§ Contact</div><div class="divider-line"></div></div>
-<div class="section-head"><h2>Let's work with <em>data</em></h2><span class="section-num">05 / 05</span></div>
-<div class="contact-wrap">
-<div class="reveal">
-<div class="contact-headline">Build reliable pipelines. <em>Find useful signals.</em></div>
-<p class="contact-sub">Open to entry-level Data Engineer, ETL Developer and Data Analyst opportunities.</p>
-<a class="contact-link" href="mailto:mohammedaliuddinhyder04@gmail.com">✉ Email — mohammedaliuddinhyder04@gmail.com</a>
-<a class="contact-link" href="https://www.linkedin.com/in/mdaliuddinhyder04/" target="_blank" rel="noopener">in LinkedIn — Aliuddin Hyder</a>
-<a class="contact-link" href="https://github.com/mdaliuddinhyder04" target="_blank" rel="noopener">⌘ GitHub — mdaliuddinhyder04</a>
-<a class="contact-link" href="resume.pdf" target="_blank" rel="noopener">↓ Download Resume</a>
-</div>
-<div class="reveal">
-<form id="contact-form" action="https://formspree.io/f/xykbwqko" method="POST">
-<div class="form-field"><label>Your Name</label><input type="text" name="name" autocomplete="name" required></div>
-<div class="form-field"><label>Email Address</label><input type="email" name="email" autocomplete="email" required></div>
-<div class="form-field"><label>Message</label><textarea name="message" required></textarea></div>
-<input type="hidden" name="_subject" value="Portfolio contact — Mohammed Aliuddin Hyder">
-<button class="send" type="submit">Send Message →</button>
-<p id="form-status" role="status"></p>
-</form>
-</div>
-</div>
+<!-- EDUCATION & CERTS -->
+<section id="education" class="alt">
+  <div class="wrap">
+    <div class="eyebrow reveal">05 — Education</div>
+    <h2 class="reveal">Academic <span class="grad">record</span></h2>
+    <p class="sub reveal">Vaagdevi Engineering College, Warangal · Affiliated to JNTUH</p>
+    <div class="two">
+      <div class="edu reveal">
+        <h3>M.Tech — Computer Science &amp; Engineering</h3>
+        <div class="org">2024 – 2026</div>
+        <div class="cgpa">CGPA 9.15 / 10</div>
+      </div>
+      <div class="edu reveal">
+        <h3>B.Tech — Computer Science &amp; Engineering</h3>
+        <div class="org">2019 – 2023</div>
+        <div class="cgpa">CGPA 7.7 / 10</div>
+      </div>
+    </div>
+    <div class="two" style="margin-top:20px">
+      <div class="edu reveal">
+        <h3>Certifications</h3>
+        <ul class="list" style="margin-top:12px">
+          <li><b>Databricks Foundations</b>Databricks</li>
+          <li><b>SQL (Advanced)</b>HackerRank</li>
+          <li><b>Data Analytics Essentials</b>Cisco</li>
+          <li><b>Database Programming with SQL</b>Oracle Academy</li>
+          <li><b>Cloud and Machine Learning</b>AWS Academy</li>
+        </ul>
+      </div>
+      <div class="edu reveal">
+        <h3>Achievements</h3>
+        <ul class="list" style="margin-top:12px">
+          <li><b>Finalist — Smart India Hackathon 2022</b></li>
+          <li><b>Finalist — Oracle APEX Build-A-Thon 2022</b></li>
+          <li><b>Research — IJIEE, Vol. 16, Issue 2 (2026)</b>Multi-tier IoT resource allocation classification</li>
+        </ul>
+      </div>
+    </div>
+  </div>
 </section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap contact">
+    <div class="reveal">
+      <div class="eyebrow">06 — Contact</div>
+      <div class="big">Let's build reliable pipelines. <em>Find useful signals.</em></div>
+      <p class="sub" style="margin-bottom:28px">Open to entry-level Data Engineer, ETL Developer and Data Analyst roles in Hyderabad, Pune and Bengaluru.</p>
+      <a class="clink" href="mailto:mohammedaliuddinhyder04@gmail.com"><span>✉ Email</span><span>mohammedaliuddinhyder04@gmail.com</span></a>
+      <a class="clink" href="https://www.linkedin.com/in/mdaliuddinhyder04/" target="_blank" rel="noopener"><span>in LinkedIn</span><span>mdaliuddinhyder04</span></a>
+      <a class="clink" href="https://github.com/mdaliuddinhyder04" target="_blank" rel="noopener"><span>⌘ GitHub</span><span>mdaliuddinhyder04</span></a>
+      <a class="clink" href="resume.pdf" target="_blank" rel="noopener"><span>↓ Resume</span><span>PDF</span></a>
+    </div>
+    <form id="contact-form" class="reveal" action="https://formspree.io/f/xykbwqko" method="POST">
+      <div class="field"><label for="name">Your name</label><input id="name" type="text" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="email">Email address</label><input id="email" type="email" name="email" autocomplete="email" required></div>
+      <div class="field"><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
+      <input type="hidden" name="_subject" value="Portfolio contact — Mohammed Aliuddin Hyder">
+      <button class="send" type="submit">Send message →</button>
+      <p id="form-status" role="status"></p>
+    </form>
+  </div>
+</section>
+
 </main>
 
-<footer><div class="footer-logo">Hyder<span>.</span></div><div class="footer-copy">© 2026 · Data Engineering & Analytics</div></footer>
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Mohammed Aliuddin Hyder · Data Engineering</span>
+    <span class="mono" style="font-size:12px">Warangal, Telangana, India</span>
+  </div>
+</footer>
 
 <script>
-const cursor=document.getElementById('cursor');
-document.addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px'});
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+// Typing effect
+const phrases=["Data Engineer","PySpark & Delta Lake builder","Kafka streaming tinkerer","Airflow orchestrator"];
+let p=0,c=0,del=false;
+const typedEl=document.getElementById('typed');
+(function type(){
+  const word=phrases[p];
+  typedEl.textContent=word.slice(0,c);
+  if(!del&&c<word.length){c++;setTimeout(type,70);}
+  else if(!del){del=true;setTimeout(type,1600);}
+  else if(c>0){c--;setTimeout(type,35);}
+  else{del=false;p=(p+1)%phrases.length;setTimeout(type,300);}
+})();
 
-const form=document.getElementById('contact-form'),status=document.getElementById('form-status');
+// Reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Scroll progress
+const bar=document.getElementById('progress');
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100+'%';
+},{passive:true});
+
+// Theme toggle
+const root=document.documentElement, themeBtn=document.getElementById('theme');
+if(localStorage.getItem('theme')==='light'){root.classList.add('light');themeBtn.textContent='🌙';}
+themeBtn.addEventListener('click',()=>{
+  const light=root.classList.toggle('light');
+  themeBtn.textContent=light?'🌙':'☀';
+  localStorage.setItem('theme',light?'light':'dark');
+});
+
+// Mobile menu
+const burger=document.getElementById('burger'), links=document.getElementById('links');
+burger.addEventListener('click',()=>links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+
+// Footer year
+document.getElementById('year').textContent=new Date().getFullYear();
+
+// Contact form (Formspree)
+const form=document.getElementById('contact-form'), status=document.getElementById('form-status');
 form.addEventListener('submit',async e=>{
- e.preventDefault(); status.textContent='Sending…'; status.style.color='';
- try{
-   const r=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
-   if(r.ok){status.textContent='✓ Message sent successfully.';status.style.color='#3e7652';form.reset();}
-   else{status.textContent='Could not send. Please use the email link instead.';status.style.color='#c84b2f';}
- }catch(err){status.textContent='Network error. Please use the email link instead.';status.style.color='#c84b2f';}
+  e.preventDefault();
+  status.textContent='Sending…';status.style.color='';
+  try{
+    const r=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
+    if(r.ok){status.textContent='✓ Message sent. Thanks for reaching out!';status.style.color='var(--accent)';form.reset();}
+    else{status.textContent='Could not send. Please use the email link instead.';status.style.color='var(--danger)';}
+  }catch{status.textContent='Network error. Please use the email link instead.';status.style.color='var(--danger)';}
 });
 </script>
 </body>
